@@ -1,0 +1,62 @@
+<app-header></app-header>
+<div class="container">
+  <h1>Carreras</h1>
+  <hr />
+  <button class="btn btn-success" (click)="abrirNuevo()" >Add</button>
+  <table class="table">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">ID</th>
+        <th scope="col">Codigo</th>
+        <th scope="col">Carreras</th>
+        <th scope="col">Accion</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of carreras; let i = index">
+        <th>{{ i + 1 }}</th>
+        <td>{{ item.id }}</td>
+        <td>{{ item.codigo }}</td>
+        <td>{{ item.nombre }}</td>
+        <td class="text-end">
+          <button class="btn btn-sm btn-warning me-2" (click)="abrirEditar(item)">Editar</button>
+          <button class="btn btn-sm btn-danger" (click)="eliminar(item.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<div #modal class="modal fade" tabindex="-1">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">{{ tituloModal }}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form [formGroup]="form" (ngSubmit)="guardar()">
+          <div class="mb-3">
+            <label class="form-label">Código</label>
+            <input class="form-control" formControlName="codigo" />
+            <div class="text-danger" *ngIf="form.controls['codigo'].touched && form.controls['codigo'].invalid">
+              Ingrese un código válido (mínimo 2 caracteres)
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Nombre</label>
+            <input class="form-control" formControlName="nombre" />
+            <div class="text-danger" *ngIf="form.controls['nombre'].touched && form.controls['nombre'].invalid">
+              Ingrese un nombre válido (mínimo 3 caracteres)
+            </div>
+          </div>
+          <div class="text-end">
+            <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Guardar</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
